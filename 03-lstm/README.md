@@ -19,9 +19,9 @@
 
 This graduate course lab was completed for **AAI-530 (IoT)** in the M.S. in Applied Artificial Intelligence program at the University of San Diego. It is the third of three labs on the same smart-meter dataset:
 
-1. [Cleaning & EDA](https://github.com/oxayavongsa/aai-iot-cleaning-and-eda)
-2. [Streaming linear regression](https://github.com/oxayavongsa/aai-iot-linear-regression)
-3. **LSTM forecasting** (this repo)
+1. [Cleaning & EDA](../01-cleaning-and-eda/)
+2. [Streaming linear regression](../02-linear-regression/)
+3. **LSTM forecasting** (this folder)
 
 An LSTM is trained offline on a historical window. It is then evaluated on a held-out window replayed as a stream: predictions start after only two readings, and short histories are left-padded. A small baseline network is built first, then redesigned and tuned.
 
@@ -58,7 +58,7 @@ flowchart LR
 
 ## Dataset
 
-The data is the [UCI Individual Household Electric Power Consumption](https://archive.ics.uci.edu/ml/datasets/Individual+household+electric+power+consumption) dataset in its cleaned form (2,049,280 one-minute rows). The cleaned CSV is not stored in this repo. It ships as `household_power_clean.zip` in the [linear-regression repo](https://github.com/oxayavongsa/aai-iot-linear-regression).
+The data is the [UCI Individual Household Electric Power Consumption](https://archive.ics.uci.edu/ml/datasets/Individual+household+electric+power+consumption) dataset in its cleaned form (2,049,280 one-minute rows). The cleaned CSV is not stored in this repo. It ships as `household_power_clean.zip` in the [linear-regression repo](../02-linear-regression/).
 
 ## Tech stack
 
@@ -76,9 +76,9 @@ Python 3.12 · TensorFlow / Keras · scikit-learn metrics · pandas · NumPy · 
 ## How to run
 
 ```bash
-git clone https://github.com/oxayavongsa/aai-iot-lstm.git
-cd aai-iot-lstm
-# get household_power_clean.csv from the aai-iot-linear-regression repo (unzip household_power_clean.zip)
+git clone https://github.com/oxayavongsa/aai-iot-household-power.git
+cd aai-iot-household-power/03-lstm
+# get household_power_clean.csv from ../02-linear-regression (unzip household_power_clean.zip)
 pip install tensorflow pandas numpy scikit-learn matplotlib jupyter
 jupyter notebook LSTM_Regression_Assignment_Complete_Rev2.ipynb
 ```

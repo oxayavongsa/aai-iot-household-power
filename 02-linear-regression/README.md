@@ -19,9 +19,9 @@
 
 This graduate course lab was completed for **AAI-530 (IoT)** in the M.S. in Applied Artificial Intelligence program at the University of San Diego. It is the second of three labs on the same smart-meter dataset:
 
-1. [Cleaning & EDA](https://github.com/oxayavongsa/aai-iot-cleaning-and-eda)
-2. **Linear regression** (this repo)
-3. [LSTM forecasting](https://github.com/oxayavongsa/aai-iot-lstm)
+1. [Cleaning & EDA](../01-cleaning-and-eda/)
+2. **Linear regression** (this folder)
+3. [LSTM forecasting](../03-lstm/)
 
 Linear regression is cheap enough to run on an edge device, which keeps latency low. This lab simulates a live sensor stream. At every new reading, a weighted least-squares model is refit on all history seen so far. Older points are down-weighted by a forgetting factor **μ**, and the model predicts Global Active Power (GAP) at a **5-minute predictive horizon (ph)**.
 
@@ -42,7 +42,7 @@ The setup was 5,000 streamed samples, ph = 5 min, and MSE was measured against t
 **Takeaways**
 - **The forgetting factor is the biggest lever.** μ = 0.9 beat "remember everything" (μ = 1) by about 2.4x and "remember almost nothing" (μ = 0.01) by about 13x in MSE.
 - **Adding voltage barely helped** (0.5988 to 0.5970), which matches the EDA finding that voltage carries little signal about load.
-- **Smoothing the target** gives a more stable fit (MSE 0.38). The model still lags sharp spikes, which motivated the [LSTM follow-up](https://github.com/oxayavongsa/aai-iot-lstm).
+- **Smoothing the target** gives a more stable fit (MSE 0.38). The model still lags sharp spikes, which motivated the [LSTM follow-up](../03-lstm/).
 
 ## Approach
 
@@ -81,8 +81,8 @@ Python 3.12 · scikit-learn (`LinearRegression`, `mean_squared_error`) · pandas
 ## How to run
 
 ```bash
-git clone https://github.com/oxayavongsa/aai-iot-linear-regression.git
-cd aai-iot-linear-regression
+git clone https://github.com/oxayavongsa/aai-iot-household-power.git
+cd aai-iot-household-power/02-linear-regression
 unzip household_power_clean.zip          # -> household_power_clean.csv
 pip install pandas numpy scikit-learn matplotlib jupyter
 jupyter notebook Linear_Regression_for_IoT_Completed.ipynb

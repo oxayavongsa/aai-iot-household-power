@@ -19,9 +19,9 @@
 
 This is a graduate course lab for **AAI-530 (IoT)** in the M.S. in Applied Artificial Intelligence program at the University of San Diego. It is the first of three labs that use the same smart-meter dataset:
 
-1. **Cleaning & EDA** (this repo)
-2. [Linear regression for streaming prediction](https://github.com/oxayavongsa/aai-iot-linear-regression)
-3. [LSTM forecasting](https://github.com/oxayavongsa/aai-iot-lstm)
+1. **Cleaning & EDA** (this folder)
+2. [Linear regression for streaming prediction](../02-linear-regression/)
+3. [LSTM forecasting](../03-lstm/)
 
 The notebook loads the raw UCI file, fixes data types, imputes missing readings, and uses time-series visualizations and a correlation analysis to decide which signals matter for later forecasting work.
 
